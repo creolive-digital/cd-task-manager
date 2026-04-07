@@ -1,0 +1,107 @@
+.task-list-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+
+  .page-heading {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+    color: #212121;
+  }
+}
+
+.filters-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+
+  .search-field {
+    min-width: 280px;
+    flex-shrink: 0;
+  }
+
+  .status-chips {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+
+    button {
+      border-radius: 20px;
+      font-size: 13px;
+      padding: 0 16px;
+      color: #666;
+
+      &.active-status {
+        background: rgba(63, 81, 181, 0.12);
+        color: #3f51b5;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+.table-container {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.tasks-table {
+  width: 100%;
+}
+
+.task-title {
+  font-weight: 500;
+  display: block;
+}
+
+.task-project {
+  font-size: 12px;
+  color: #888;
+}
+
+.clickable-row {
+  cursor: pointer;
+  &:hover { background: rgba(0,0,0,0.04); }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px;
+  color: #999;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+    display: block;
+  }
+}
+
+::ng-deep {
+  .chip-todo { background: #e3f2fd !important; color: #1565c0 !important; font-size: 12px !important; }
+  .chip-inprogress { background: #fff3e0 !important; color: #e65100 !important; font-size: 12px !important; }
+  .chip-review { background: #f3e5f5 !important; color: #6a1b9a !important; font-size: 12px !important; }
+  .chip-done { background: #e8f5e9 !important; color: #2e7d32 !important; font-size: 12px !important; }
+  .chip-low { background: #f1f8e9 !important; color: #33691e !important; font-size: 12px !important; }
+  .chip-medium { background: #fff8e1 !important; color: #f57f17 !important; font-size: 12px !important; }
+  .chip-high { background: #fce4ec !important; color: #880e4f !important; font-size: 12px !important; }
+  .chip-critical { background: #ffebee !important; color: #b71c1c !important; font-size: 12px !important; }
+}

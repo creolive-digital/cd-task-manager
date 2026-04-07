@@ -1,0 +1,141 @@
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-heading {
+  font-size: 24px;
+  font-weight: 600;
+  color: #212121;
+  margin: 0 0 24px;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 500px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stat-card {
+  border-radius: 12px !important;
+  border-left: 4px solid transparent;
+
+  mat-card-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px !important;
+  }
+
+  .stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    mat-icon {
+      font-size: 26px;
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+  .stat-info {
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #666;
+      margin-top: 4px;
+    }
+  }
+
+  &.stat-total {
+    border-left-color: #3f51b5;
+    .stat-icon { background: rgba(63, 81, 181, 0.1); mat-icon { color: #3f51b5; } }
+    .stat-value { color: #3f51b5; }
+  }
+
+  &.stat-inprogress {
+    border-left-color: #ff9800;
+    .stat-icon { background: rgba(255, 152, 0, 0.1); mat-icon { color: #ff9800; } }
+    .stat-value { color: #ff9800; }
+  }
+
+  &.stat-done {
+    border-left-color: #4caf50;
+    .stat-icon { background: rgba(76, 175, 80, 0.1); mat-icon { color: #4caf50; } }
+    .stat-value { color: #4caf50; }
+  }
+
+  &.stat-overdue {
+    border-left-color: #f44336;
+    .stat-icon { background: rgba(244, 67, 54, 0.1); mat-icon { color: #f44336; } }
+    .stat-value { color: #f44336; }
+  }
+}
+
+.recent-tasks-card {
+  border-radius: 12px !important;
+}
+
+.tasks-table {
+  width: 100%;
+}
+
+.task-title {
+  font-weight: 500;
+}
+
+.clickable-row {
+  cursor: pointer;
+  &:hover {
+    background: rgba(0,0,0,0.04);
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 8px;
+  }
+}
+
+// Status chip styles
+::ng-deep {
+  .chip-todo { background: #e3f2fd !important; color: #1565c0 !important; }
+  .chip-inprogress { background: #fff3e0 !important; color: #e65100 !important; }
+  .chip-review { background: #f3e5f5 !important; color: #6a1b9a !important; }
+  .chip-done { background: #e8f5e9 !important; color: #2e7d32 !important; }
+  .chip-low { background: #f1f8e9 !important; color: #33691e !important; }
+  .chip-medium { background: #fff8e1 !important; color: #f57f17 !important; }
+  .chip-high { background: #fce4ec !important; color: #880e4f !important; }
+  .chip-critical { background: #ffebee !important; color: #b71c1c !important; }
+}

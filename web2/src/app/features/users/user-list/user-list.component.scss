@@ -1,0 +1,76 @@
+.user-list-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 20px;
+
+  .page-heading {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+    color: #212121;
+  }
+}
+
+.search-field {
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+.table-container {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.users-table {
+  width: 100%;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #3f51b5;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.user-name {
+  font-weight: 500;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px;
+  color: #999;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    display: block;
+    margin: 0 auto 8px;
+  }
+}
+
+::ng-deep {
+  .role-admin { background: #fce4ec !important; color: #880e4f !important; }
+  .role-pm { background: #e3f2fd !important; color: #1565c0 !important; }
+  .role-member { background: #f3e5f5 !important; color: #6a1b9a !important; }
+}

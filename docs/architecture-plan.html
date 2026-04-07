@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Architecture Plan — Task Manager</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f4f6f9; color: #333; padding: 40px 20px; }
+    h1 { font-size: 2rem; color: #2c3e50; margin-bottom: 8px; }
+    .subtitle { color: #7f8c8d; margin-bottom: 40px; font-size: 0.95rem; }
+    .section { background: #fff; border-radius: 10px; padding: 24px 28px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .section h2 { font-size: 1.1rem; color: #2980b9; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid #eaf2fb; padding-bottom: 8px; }
+
+    /* Architecture Diagram */
+    .arch { display: flex; flex-direction: column; align-items: center; gap: 0; }
+    .arch-row { display: flex; justify-content: center; gap: 20px; align-items: center; }
+    .arch-box { background: #eaf2fb; border: 2px solid #2980b9; border-radius: 10px; padding: 14px 20px; text-align: center; min-width: 160px; }
+    .arch-box h3 { font-size: 0.9rem; color: #2980b9; margin-bottom: 4px; }
+    .arch-box p { font-size: 0.78rem; color: #555; }
+    .arch-box.green { background: #eafaf1; border-color: #27ae60; }
+    .arch-box.green h3 { color: #27ae60; }
+    .arch-box.orange { background: #fef9e7; border-color: #e67e22; }
+    .arch-box.orange h3 { color: #e67e22; }
+    .arch-box.purple { background: #f5eef8; border-color: #8e44ad; }
+    .arch-box.purple h3 { color: #8e44ad; }
+    .arch-box.gray { background: #f2f3f4; border-color: #7f8c8d; }
+    .arch-box.gray h3 { color: #555; }
+    .arrow { font-size: 1.6rem; color: #aaa; margin: 6px 0; text-align: center; }
+    .arrow-row { display: flex; justify-content: center; gap: 20px; }
+    .arrow-cell { min-width: 160px; text-align: center; font-size: 1.4rem; color: #aaa; }
+
+    /* Folder structure */
+    .tree { font-family: 'Courier New', monospace; font-size: 0.88rem; background: #1e272e; color: #dfe6e9; padding: 20px 24px; border-radius: 8px; line-height: 1.8; overflow-x: auto; }
+    .tree .folder { color: #74b9ff; }
+    .tree .file { color: #dfe6e9; }
+    .tree .comment { color: #636e72; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; }
+    td, th { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem; text-align: left; }
+    th { background: #f8f9fa; font-weight: 600; color: #555; }
+    tr:last-child td { border-bottom: none; }
+    .badge { display: inline-block; background: #eaf2fb; color: #2980b9; border-radius: 20px; padding: 3px 10px; font-size: 0.8rem; font-weight: 600; }
+
+    /* API endpoints */
+    .method { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; margin-right: 6px; }
+    .get { background: #eafaf1; color: #27ae60; }
+    .post { background: #eaf2fb; color: #2980b9; }
+    .put { background: #fef9e7; color: #e67e22; }
+    .delete { background: #fdedec; color: #e74c3c; }
+    .endpoint { font-family: monospace; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+
+  <h1>Task Manager — Architecture Plan</h1>
+  <p class="subtitle">Generated: April 2026 &nbsp;|&nbsp; Stack: Angular + Flutter + ASP.NET Core + MSSQL</p>
+
+  <!-- System Architecture -->
+  <div class="section">
+    <h2>System Architecture Overview</h2>
+    <div class="arch">
+      <div class="arch-row">
+        <div class="arch-box">
+          <h3>Angular</h3>
+          <p>Web Frontend</p>
+        </div>
+        <div class="arch-box orange">
+          <h3>Flutter</h3>
+          <p>Android App</p>
+        </div>
+      </div>
+      <div class="arrow">↓ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ↓</div>
+      <div class="arch-row">
+        <div class="arch-box green">
+          <h3>ASP.NET Core Web API</h3>
+          <p>REST API — shared by all clients</p>
+        </div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="arch-row">
+        <div class="arch-box purple">
+          <h3>MSSQL Database</h3>
+          <p>Entity Framework Core</p>
+        </div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="arch-row">
+        <div class="arch-box gray">
+          <h3>Ubuntu VPS (Contabo)</h3>
+          <p>Docker + Nginx</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Folder Structure -->
+  <div class="section">
+    <h2>Recommended Folder Structure</h2>
+    <div class="tree">
+<span class="folder">task-manager/</span><br>
+├── <span class="folder">backend/</span> &nbsp;<span class="comment"># ASP.NET Core Web API</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">Controllers/</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">Models/</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">DTOs/</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">Services/</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">Repositories/</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">Data/</span> &nbsp;<span class="comment"># DbContext, Migrations</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">Middleware/</span><br>
+│&nbsp;&nbsp; └── <span class="file">Program.cs</span><br>
+├── <span class="folder">web/</span> &nbsp;<span class="comment"># Angular App</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">src/app/</span><br>
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── <span class="folder">core/</span> &nbsp;<span class="comment"># guards, interceptors, auth</span><br>
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── <span class="folder">shared/</span> &nbsp;<span class="comment"># shared components, pipes</span><br>
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── <span class="folder">features/</span> &nbsp;<span class="comment"># tasks, projects, users, clients</span><br>
+│&nbsp;&nbsp; │&nbsp;&nbsp; └── <span class="folder">layouts/</span><br>
+├── <span class="folder">mobile/</span> &nbsp;<span class="comment"># Flutter App</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">lib/</span><br>
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── <span class="folder">core/</span> &nbsp;<span class="comment"># API service, auth, storage</span><br>
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── <span class="folder">features/</span> &nbsp;<span class="comment"># tasks, projects, notifications</span><br>
+│&nbsp;&nbsp; │&nbsp;&nbsp; └── <span class="folder">shared/</span> &nbsp;<span class="comment"># widgets, themes</span><br>
+├── <span class="folder">docs/</span> &nbsp;<span class="comment"># Documentation</span><br>
+└── <span class="folder">deploy/</span> &nbsp;<span class="comment"># Docker, Nginx config</span><br>
+&nbsp;&nbsp;&nbsp; ├── <span class="file">docker-compose.yml</span><br>
+&nbsp;&nbsp;&nbsp; └── <span class="file">nginx.conf</span>
+    </div>
+  </div>
+
+  <!-- Database Schema -->
+  <div class="section">
+    <h2>Core Database Tables</h2>
+    <table>
+      <thead>
+        <tr><th>Table</th><th>Key Fields</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Users</strong></td><td>Id, Name, Email, PasswordHash, Role, TeamId</td><td>JWT auth</td></tr>
+        <tr><td><strong>Teams</strong></td><td>Id, Name, Description</td><td>Group of users</td></tr>
+        <tr><td><strong>Clients</strong></td><td>Id, Name, Email, Phone, Address</td><td>Client management</td></tr>
+        <tr><td><strong>Projects</strong></td><td>Id, Name, ClientId, TeamId, StartDate, EndDate, Status</td><td>Linked to client & team</td></tr>
+        <tr><td><strong>Tasks</strong></td><td>Id, Title, Description, ProjectId, AssignedToId, Priority, Status, DueDate, CategoryId</td><td>Core entity</td></tr>
+        <tr><td><strong>Categories</strong></td><td>Id, Name, Color</td><td>Task labels</td></tr>
+        <tr><td><strong>Comments</strong></td><td>Id, TaskId, UserId, Content, CreatedAt</td><td>Task discussion</td></tr>
+        <tr><td><strong>Notifications</strong></td><td>Id, UserId, Message, IsRead, CreatedAt</td><td>In-app + push</td></tr>
+        <tr><td><strong>Reminders</strong></td><td>Id, TaskId, UserId, ReminderAt</td><td>Scheduled alerts</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- API Endpoints -->
+  <div class="section">
+    <h2>Core API Endpoints</h2>
+    <table>
+      <thead>
+        <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="method post">POST</span></td><td class="endpoint">/api/auth/register</td><td>Register new user</td></tr>
+        <tr><td><span class="method post">POST</span></td><td class="endpoint">/api/auth/login</td><td>Login, returns JWT</td></tr>
+        <tr><td><span class="method get">GET</span></td><td class="endpoint">/api/tasks</td><td>Get all tasks (filtered)</td></tr>
+        <tr><td><span class="method post">POST</span></td><td class="endpoint">/api/tasks</td><td>Create task</td></tr>
+        <tr><td><span class="method put">PUT</span></td><td class="endpoint">/api/tasks/{id}</td><td>Update task</td></tr>
+        <tr><td><span class="method delete">DELETE</span></td><td class="endpoint">/api/tasks/{id}</td><td>Delete task</td></tr>
+        <tr><td><span class="method get">GET</span></td><td class="endpoint">/api/projects</td><td>Get all projects</td></tr>
+        <tr><td><span class="method post">POST</span></td><td class="endpoint">/api/projects</td><td>Create project</td></tr>
+        <tr><td><span class="method get">GET</span></td><td class="endpoint">/api/users</td><td>Get team members</td></tr>
+        <tr><td><span class="method get">GET</span></td><td class="endpoint">/api/clients</td><td>Get clients</td></tr>
+        <tr><td><span class="method get">GET</span></td><td class="endpoint">/api/notifications</td><td>Get user notifications</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Deployment -->
+  <div class="section">
+    <h2>Deployment Plan (Ubuntu VPS)</h2>
+    <table>
+      <thead>
+        <tr><th>Component</th><th>Technology</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Reverse Proxy</td><td><span class="badge">Nginx</span></td><td>Routes traffic to API and web app</td></tr>
+        <tr><td>API Container</td><td><span class="badge">Docker</span></td><td>ASP.NET Core containerized</td></tr>
+        <tr><td>Web Container</td><td><span class="badge">Docker</span></td><td>Angular built & served via Nginx</td></tr>
+        <tr><td>Database</td><td><span class="badge">MSSQL on Docker</span></td><td>Persistent volume for data</td></tr>
+        <tr><td>SSL</td><td><span class="badge">Let's Encrypt</span></td><td>Free HTTPS via Certbot</td></tr>
+        <tr><td>Push Notifications</td><td><span class="badge">Firebase FCM</span></td><td>For Flutter mobile push notifications</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

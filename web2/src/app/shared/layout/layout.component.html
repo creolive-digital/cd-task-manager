@@ -1,0 +1,74 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav mode="side" opened class="sidenav">
+    <div class="sidenav-header">
+      <mat-icon class="logo-icon">task_alt</mat-icon>
+      <span class="app-title">TaskManager</span>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <mat-nav-list class="nav-list">
+      @for (item of navItems; track item.path) {
+        <a mat-list-item
+           [routerLink]="item.path"
+           routerLinkActive="active-link"
+           (click)="onNavClick(item.label)">
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+          @if (item.label === 'Notifications' && unreadCount() > 0) {
+            <span class="badge">{{ unreadCount() }}</span>
+          }
+        </a>
+      }
+    </mat-nav-list>
+
+    <div class="sidenav-footer">
+      <mat-divider></mat-divider>
+      @if (currentUser()) {
+        <div class="user-info">
+          <div class="user-avatar">{{ getInitials(currentUser()!.name) }}</div>
+          <div class="user-details">
+            <div class="user-name">{{ currentUser()!.name }}</div>
+            <div class="user-role">{{ currentUser()!.role }}</div>
+          </div>
+          <button mat-icon-button (click)="logout()" title="Logout">
+            <mat-icon>logout</mat-icon>
+          </button>
+        </div>
+      }
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="content">
+    <mat-toolbar color="primary" class="toolbar">
+      <button mat-icon-button (click)="toggleSidenav()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span class="toolbar-title">{{ pageTitle() }}</span>
+      <span class="toolbar-spacer"></span>
+      <button mat-icon-button routerLink="/notifications" (click)="onNavClick('Notifications')">
+        @if (unreadCount() > 0) {
+          <mat-icon [matBadge]="unreadCount()" matBadgeColor="warn">notifications</mat-icon>
+        } @else {
+          <mat-icon>notifications_none</mat-icon>
+        }
+      </button>
+      @if (currentUser()) {
+        <button mat-button [matMenuTriggerFor]="userMenu" class="user-button">
+          <div class="toolbar-avatar">{{ getInitials(currentUser()!.name) }}</div>
+          <span class="toolbar-user-name">{{ currentUser()!.name }}</span>
+        </button>
+        <mat-menu #userMenu="matMenu">
+          <button mat-menu-item (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Logout</span>
+          </button>
+        </mat-menu>
+      }
+    </mat-toolbar>
+
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

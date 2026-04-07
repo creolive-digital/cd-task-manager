@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PRD — Task Manager</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f4f6f9; color: #333; }
+    .container { max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+    h1 { font-size: 2rem; color: #2c3e50; margin-bottom: 4px; }
+    h2 { font-size: 1.1rem; color: #2980b9; margin: 32px 0 14px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid #eaf2fb; padding-bottom: 8px; }
+    h3 { font-size: 1rem; color: #34495e; margin: 20px 0 10px; }
+    .meta { color: #7f8c8d; font-size: 0.88rem; margin-bottom: 36px; }
+    .meta span { margin-right: 20px; }
+    .status { background: #fef9e7; color: #e67e22; border-radius: 20px; padding: 2px 12px; font-size: 0.8rem; font-weight: 700; }
+    .section { background: #fff; border-radius: 10px; padding: 24px 28px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    td, th { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem; text-align: left; }
+    th { background: #f8f9fa; font-weight: 600; color: #555; }
+    tr:last-child td { border-bottom: none; }
+    ul { padding-left: 20px; margin-top: 8px; }
+    ul li { padding: 4px 0; font-size: 0.9rem; }
+    .us { display: inline-block; background: #eaf2fb; color: #2980b9; border-radius: 4px; padding: 1px 8px; font-size: 0.78rem; font-weight: 700; margin-right: 6px; font-family: monospace; }
+    .badge { display: inline-block; border-radius: 20px; padding: 3px 12px; font-size: 0.8rem; font-weight: 600; margin: 2px; }
+    .badge.blue { background: #eaf2fb; color: #2980b9; }
+    .badge.green { background: #eafaf1; color: #27ae60; }
+    .badge.orange { background: #fef9e7; color: #e67e22; }
+    .badge.red { background: #fdedec; color: #e74c3c; }
+    .ac { background: #f8f9fa; border-left: 3px solid #27ae60; padding: 10px 14px; border-radius: 4px; margin-top: 10px; font-size: 0.88rem; }
+    .ac strong { color: #27ae60; display: block; margin-bottom: 4px; }
+    .phase-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; margin-top: 12px; }
+    .phase-card { background: #f8f9fa; border-radius: 8px; padding: 14px; border-top: 4px solid #2980b9; text-align: center; }
+    .phase-card .num { font-size: 1.4rem; font-weight: 700; color: #2980b9; }
+    .phase-card p { font-size: 0.8rem; color: #555; margin-top: 4px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Product Requirements Document</h1>
+  <div class="meta">
+    <span>Task Manager — Internal Company Tool</span>
+    <span>Version: 1.0</span>
+    <span>April 2026</span>
+    <span class="status">Draft</span>
+  </div>
+
+  <!-- Overview -->
+  <div class="section">
+    <h2>1. Overview</h2>
+    <h3>Purpose</h3>
+    <p style="font-size:0.9rem;color:#555;">A web and mobile task management platform for internal company use, enabling multiple teams to manage projects, tasks, clients, and workflows in one place.</p>
+    <h3>Goals</h3>
+    <ul>
+      <li>Centralize task and project tracking across all teams</li>
+      <li>Improve team collaboration and accountability</li>
+      <li>Provide real-time notifications and reminders</li>
+      <li>Offer both web (desktop) and mobile (Android) access</li>
+    </ul>
+    <h3>Out of Scope (v1)</h3>
+    <ul>
+      <li>iOS support</li>
+      <li>Third-party integrations (Slack, Google Calendar, etc.)</li>
+      <li>Time tracking / billing</li>
+      <li>Public-facing client portal</li>
+      <li>AI-powered features</li>
+    </ul>
+  </div>
+
+  <!-- Roles -->
+  <div class="section">
+    <h2>2. Users & Roles</h2>
+    <table>
+      <thead><tr><th>Role</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Admin</strong></td><td>Full access — manages users, teams, clients, system settings</td></tr>
+        <tr><td><strong>Project Manager</strong></td><td>Creates/manages projects, assigns tasks, views all team activity</td></tr>
+        <tr><td><strong>Team Member</strong></td><td>Views and updates assigned tasks, adds comments</td></tr>
+        <tr><td><strong>Client</strong> <span class="badge orange">future</span></td><td>Read-only access to their project status</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Features -->
+  <div class="section">
+    <h2>3. Features & User Stories</h2>
+
+    <h3>3.1 Authentication</h3>
+    <ul>
+      <li><span class="us">US-001</span> As a user, I can register with my email and password</li>
+      <li><span class="us">US-002</span> As a user, I can log in and receive a JWT token</li>
+      <li><span class="us">US-003</span> As a user, I remain logged in until I log out (token refresh)</li>
+      <li><span class="us">US-004</span> As a user, I can reset my password via email</li>
+    </ul>
+    <div class="ac"><strong>Acceptance Criteria</strong>Passwords must be hashed (BCrypt) &bull; JWT tokens expire after 24 hours &bull; Failed login attempts are rate-limited</div>
+
+    <h3>3.2 User Management</h3>
+    <ul>
+      <li><span class="us">US-010</span> As an Admin, I can create, edit, and deactivate user accounts</li>
+      <li><span class="us">US-011</span> As an Admin, I can assign roles to users</li>
+      <li><span class="us">US-012</span> As an Admin, I can organize users into teams</li>
+      <li><span class="us">US-013</span> As a user, I can update my profile (name, avatar, password)</li>
+    </ul>
+
+    <h3>3.3 Team Management</h3>
+    <ul>
+      <li><span class="us">US-020</span> As an Admin, I can create and manage teams</li>
+      <li><span class="us">US-021</span> As an Admin, I can add/remove members from a team</li>
+      <li><span class="us">US-022</span> As a PM, I can view all members in my team</li>
+    </ul>
+
+    <h3>3.4 Client Management</h3>
+    <ul>
+      <li><span class="us">US-030</span> As an Admin/PM, I can create and manage client records</li>
+      <li><span class="us">US-031</span> As an Admin/PM, I can link clients to projects</li>
+      <li><span class="us">US-032</span> As an Admin/PM, I can view all projects for a specific client</li>
+    </ul>
+
+    <h3>3.5 Project Management</h3>
+    <ul>
+      <li><span class="us">US-040</span> As a PM, I can create a project with name, description, start/end date, and status</li>
+      <li><span class="us">US-041</span> As a PM, I can assign a team and client to a project</li>
+      <li><span class="us">US-042</span> As a PM, I can track overall project progress (% complete)</li>
+      <li><span class="us">US-043</span> As a PM, I can archive completed projects</li>
+      <li><span class="us">US-044</span> As a Team Member, I can view projects I am assigned to</li>
+    </ul>
+
+    <h3>3.6 Task Management</h3>
+    <ul>
+      <li><span class="us">US-050</span> As a user, I can create a task with title, description, due date, priority, and category</li>
+      <li><span class="us">US-051</span> As a PM, I can assign a task to a team member</li>
+      <li><span class="us">US-052</span> As a user, I can update task status (To Do → In Progress → Review → Done)</li>
+      <li><span class="us">US-053</span> As a user, I can set task priority (Low / Medium / High / Critical)</li>
+      <li><span class="us">US-054</span> As a user, I can add comments to a task</li>
+      <li><span class="us">US-055</span> As a user, I can attach files to a task</li>
+      <li><span class="us">US-056</span> As a user, I can set a reminder for a task</li>
+      <li><span class="us">US-057</span> As a PM, I can filter and search tasks by status, priority, assignee, and due date</li>
+    </ul>
+
+    <h3>3.7 Kanban Board</h3>
+    <ul>
+      <li><span class="us">US-060</span> As a user, I can view tasks in a Kanban board grouped by status</li>
+      <li><span class="us">US-061</span> As a user, I can drag and drop tasks between columns</li>
+      <li><span class="us">US-062</span> As a PM, I can customize Kanban columns per project</li>
+    </ul>
+
+    <h3>3.8 Timeline View</h3>
+    <ul>
+      <li><span class="us">US-070</span> As a PM, I can view tasks on a Gantt-style timeline</li>
+      <li><span class="us">US-071</span> As a PM, I can see task dependencies and overlaps</li>
+      <li><span class="us">US-072</span> As a user, I can filter the timeline by team member or category</li>
+    </ul>
+
+    <h3>3.9 Notifications</h3>
+    <ul>
+      <li><span class="us">US-080</span> As a user, I receive in-app notifications when a task is assigned to me</li>
+      <li><span class="us">US-081</span> As a user, I receive notifications when a task I own is updated or commented on</li>
+      <li><span class="us">US-082</span> As a user, I receive push notifications on mobile for all the above</li>
+      <li><span class="us">US-083</span> As a user, I can mark notifications as read</li>
+      <li><span class="us">US-084</span> As a user, I can configure which notifications I receive</li>
+    </ul>
+
+    <h3>3.10 Reminders</h3>
+    <ul>
+      <li><span class="us">US-090</span> As a user, I can set a reminder date/time for any task</li>
+      <li><span class="us">US-091</span> As a user, I receive a push notification (mobile) or in-app alert (web) at reminder time</li>
+    </ul>
+  </div>
+
+  <!-- Non-functional -->
+  <div class="section">
+    <h2>4. Non-Functional Requirements</h2>
+    <table>
+      <thead><tr><th>Category</th><th>Requirement</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Performance</strong></td><td>API response time &lt; 500ms for standard requests</td></tr>
+        <tr><td><strong>Security</strong></td><td>JWT auth, HTTPS enforced, password hashing (BCrypt), role-based access control</td></tr>
+        <tr><td><strong>Availability</strong></td><td>99% uptime target</td></tr>
+        <tr><td><strong>Scalability</strong></td><td>Support up to 200 concurrent users initially</td></tr>
+        <tr><td><strong>Mobile</strong></td><td>Android push notifications via Firebase FCM</td></tr>
+        <tr><td><strong>Deployment</strong></td><td>Docker containers on Ubuntu VPS with Nginx</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Tech Stack -->
+  <div class="section">
+    <h2>5. Tech Stack</h2>
+    <table>
+      <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+      <tbody>
+        <tr><td>Web Frontend</td><td><span class="badge blue">Angular</span></td></tr>
+        <tr><td>Mobile</td><td><span class="badge blue">Flutter (Android)</span></td></tr>
+        <tr><td>Backend API</td><td><span class="badge blue">ASP.NET Core Web API</span></td></tr>
+        <tr><td>Database</td><td><span class="badge blue">MSSQL</span> <span class="badge blue">Entity Framework Core</span></td></tr>
+        <tr><td>Authentication</td><td><span class="badge blue">JWT</span></td></tr>
+        <tr><td>Push Notifications</td><td><span class="badge blue">Firebase FCM</span></td></tr>
+        <tr><td>Hosting</td><td><span class="badge blue">Contabo Ubuntu VPS</span> <span class="badge blue">Docker</span> <span class="badge blue">Nginx</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Milestones -->
+  <div class="section">
+    <h2>6. Milestones</h2>
+    <div class="phase-grid">
+      <div class="phase-card"><div class="num">1</div><p>Backend API + Database + JWT Auth</p></div>
+      <div class="phase-card"><div class="num">2</div><p>Web — Core Features (Tasks, Projects, Users)</p></div>
+      <div class="phase-card"><div class="num">3</div><p>Mobile — Core Features + Push Notifications</p></div>
+      <div class="phase-card"><div class="num">4</div><p>Kanban, Timeline, Reminders, Clients</p></div>
+      <div class="phase-card"><div class="num">5</div><p>Deployment + Testing</p></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

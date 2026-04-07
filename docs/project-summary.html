@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project Summary — Task Manager</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f4f6f9; color: #333; padding: 40px 20px; }
+    h1 { font-size: 2rem; color: #2c3e50; margin-bottom: 8px; }
+    .subtitle { color: #7f8c8d; margin-bottom: 40px; font-size: 0.95rem; }
+    .section { background: #fff; border-radius: 10px; padding: 24px 28px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .section h2 { font-size: 1.1rem; color: #2980b9; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid #eaf2fb; padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; font-size: 0.95rem; }
+    td:first-child { font-weight: 600; color: #555; width: 200px; }
+    tr:last-child td { border-bottom: none; }
+    .badge { display: inline-block; background: #eaf2fb; color: #2980b9; border-radius: 20px; padding: 3px 12px; font-size: 0.82rem; font-weight: 600; margin: 2px; }
+    .badge.green { background: #eafaf1; color: #27ae60; }
+    .badge.orange { background: #fef9e7; color: #e67e22; }
+    .badge.red { background: #fdedec; color: #e74c3c; }
+    ul { padding-left: 20px; }
+    ul li { padding: 5px 0; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 8px; }
+    .card { background: #f8f9fa; border-radius: 8px; padding: 16px; border-left: 4px solid #2980b9; }
+    .card h3 { font-size: 0.9rem; color: #2980b9; margin-bottom: 8px; }
+    .card p { font-size: 0.85rem; color: #555; }
+  </style>
+</head>
+<body>
+
+  <h1>Task Manager — Project Summary</h1>
+  <p class="subtitle">Generated: April 2026 &nbsp;|&nbsp; Status: Planning Phase</p>
+
+  <!-- Tech Stack -->
+  <div class="section">
+    <h2>Tech Stack</h2>
+    <table>
+      <tr><td>Web Frontend</td><td><span class="badge">Angular</span></td></tr>
+      <tr><td>Mobile (Android)</td><td><span class="badge">Flutter</span></td></tr>
+      <tr><td>Backend</td><td><span class="badge">ASP.NET Core Web API</span></td></tr>
+      <tr><td>Database</td><td><span class="badge">MSSQL</span> <span class="badge">Entity Framework Core</span></td></tr>
+      <tr><td>Authentication</td><td><span class="badge">JWT</span> <span class="badge">Email & Password</span></td></tr>
+      <tr><td>Hosting</td><td><span class="badge">Contabo Ubuntu VPS</span> <span class="badge">Docker</span> <span class="badge">Nginx</span></td></tr>
+    </table>
+  </div>
+
+  <!-- Project Info -->
+  <div class="section">
+    <h2>Project Info</h2>
+    <table>
+      <tr><td>Purpose</td><td>Internal company task & project management tool</td></tr>
+      <tr><td>Users</td><td>Multiple teams within a company</td></tr>
+      <tr><td>Development</td><td>Team project</td></tr>
+      <tr><td>Timeline</td><td><span class="badge red">ASAP</span></td></tr>
+    </table>
+  </div>
+
+  <!-- Features -->
+  <div class="section">
+    <h2>Planned Features</h2>
+    <div class="grid">
+      <div class="card"><h3>Task Management</h3><p>Create, edit, delete tasks with due dates, priorities, and assignments</p></div>
+      <div class="card"><h3>Kanban Board</h3><p>Visual drag-and-drop task board by status</p></div>
+      <div class="card"><h3>Timeline View</h3><p>Gantt-style timeline for project planning</p></div>
+      <div class="card"><h3>Categories</h3><p>Organize tasks by category/label</p></div>
+      <div class="card"><h3>Reminders & Notifications</h3><p>In-app and push notifications (critical for mobile)</p></div>
+      <div class="card"><h3>User Management</h3><p>Roles, permissions, team members</p></div>
+      <div class="card"><h3>Client Management</h3><p>Track clients linked to projects</p></div>
+      <div class="card"><h3>Project Management</h3><p>Group tasks under projects with full lifecycle management</p></div>
+    </div>
+  </div>
+
+  <!-- Build Order -->
+  <div class="section">
+    <h2>Suggested Build Order</h2>
+    <table>
+      <tr><td>Phase 1</td><td>Backend API + Database schema + JWT Authentication</td></tr>
+      <tr><td>Phase 2</td><td>Web (Angular) — core CRUD, user management, projects</td></tr>
+      <tr><td>Phase 3</td><td>Mobile (Flutter) — mirrors web core features + push notifications</td></tr>
+      <tr><td>Phase 4</td><td>Advanced features: Kanban, Timeline, Reminders, Client management</td></tr>
+      <tr><td>Phase 5</td><td>Deployment: Docker + Nginx on Ubuntu VPS</td></tr>
+    </table>
+  </div>
+
+</body>
+</html>

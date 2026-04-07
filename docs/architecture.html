@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Architecture — Task Manager</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f4f6f9; color: #333; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 40px 24px; }
+    h1 { font-size: 2rem; color: #2c3e50; margin-bottom: 4px; }
+    h2 { font-size: 1.1rem; color: #2980b9; margin: 32px 0 14px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid #eaf2fb; padding-bottom: 8px; }
+    .meta { color: #7f8c8d; font-size: 0.88rem; margin-bottom: 36px; }
+    .meta span { margin-right: 20px; }
+    .section { background: #fff; border-radius: 10px; padding: 24px 28px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .mermaid { background: #fafbfc; border-radius: 8px; padding: 20px; margin-top: 8px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    td, th { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; font-size: 0.88rem; text-align: left; }
+    th { background: #f8f9fa; font-weight: 600; color: #555; }
+    tr:last-child td { border-bottom: none; }
+    .method { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.76rem; font-weight: 700; margin-right: 4px; }
+    .get { background: #eafaf1; color: #27ae60; }
+    .post { background: #eaf2fb; color: #2980b9; }
+    .put { background: #fef9e7; color: #e67e22; }
+    .patch { background: #f5eef8; color: #8e44ad; }
+    .delete { background: #fdedec; color: #e74c3c; }
+    .endpoint { font-family: monospace; font-size: 0.86rem; }
+    .tree { font-family: 'Courier New', monospace; font-size: 0.85rem; background: #1e272e; color: #dfe6e9; padding: 20px 24px; border-radius: 8px; line-height: 1.9; overflow-x: auto; margin-top: 8px; }
+    .tree .folder { color: #74b9ff; }
+    .tree .comment { color: #636e72; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Architecture Document</h1>
+  <div class="meta">
+    <span>Task Manager — Internal Company Tool</span>
+    <span>Version: 1.0</span>
+    <span>April 2026</span>
+  </div>
+
+  <!-- System Overview -->
+  <div class="section">
+    <h2>1. System Overview</h2>
+    <div class="mermaid">
+graph TD
+    A["👤 User - Browser"] -->|HTTPS| B["Angular Web App"]
+    C["👤 User - Android"] -->|HTTPS| D["Flutter Mobile App"]
+    B -->|"REST API + JWT"| E["ASP.NET Core Web API"]
+    D -->|"REST API + JWT"| E
+    E -->|Entity Framework Core| F[("MSSQL Database")]
+    E -->|Push Notifications| G["Firebase FCM"]
+    G -->|Push| D
+    E -->|Email| H["SMTP Server"]
+
+    subgraph VPS["Ubuntu VPS - Contabo"]
+        I["Nginx Reverse Proxy"] --> B
+        I --> E
+        E
+        F
+    end
+
+    style VPS fill:#eaf2fb,stroke:#2980b9
+    style E fill:#eafaf1,stroke:#27ae60
+    style F fill:#f5eef8,stroke:#8e44ad
+    style G fill:#fef9e7,stroke:#e67e22
+    </div>
+  </div>
+
+  <!-- Application Layers -->
+  <div class="section">
+    <h2>2. Application Layers</h2>
+    <div class="mermaid">
+graph LR
+    subgraph FE["Frontend - Angular / Flutter"]
+        A1["Pages / Components"]
+        A2["Services - HTTP"]
+        A3["Auth Guard / Interceptor"]
+    end
+
+    subgraph BE["Backend - ASP.NET Core"]
+        B1["Controllers"]
+        B2["Services / Business Logic"]
+        B3["Repositories"]
+        B4["Middleware - Auth / Logging"]
+    end
+
+    subgraph DL["Data Layer"]
+        C1["Entity Framework Core"]
+        C2[("MSSQL")]
+    end
+
+    A1 --> A2 --> A3 --> B1
+    B1 --> B2 --> B3 --> C1 --> C2
+    B4 -.-> B1
+
+    style FE fill:#eaf2fb,stroke:#2980b9
+    style BE fill:#eafaf1,stroke:#27ae60
+    style DL fill:#f5eef8,stroke:#8e44ad
+    </div>
+  </div>
+
+  <!-- Database Schema -->
+  <div class="section">
+    <h2>3. Database Schema (ER Diagram)</h2>
+    <div class="mermaid">
+erDiagram
+    USERS {
+        int Id PK
+        string Name
+        string Email
+        string PasswordHash
+        string Role
+        int TeamId FK
+        string AvatarUrl
+        bool IsActive
+        datetime CreatedAt
+    }
+    TEAMS {
+        int Id PK
+        string Name
+        string Description
+    }
+    CLIENTS {
+        int Id PK
+        string Name
+        string Email
+        string Phone
+        string Address
+    }
+    PROJECTS {
+        int Id PK
+        string Name
+        string Description
+        int ClientId FK
+        int TeamId FK
+        date StartDate
+        date EndDate
+        string Status
+    }
+    CATEGORIES {
+        int Id PK
+        string Name
+        string Color
+    }
+    TASKS {
+        int Id PK
+        string Title
+        string Description
+        int ProjectId FK
+        int AssignedToId FK
+        int CreatedById FK
+        int CategoryId FK
+        string Priority
+        string Status
+        date DueDate
+        datetime CreatedAt
+    }
+    COMMENTS {
+        int Id PK
+        int TaskId FK
+        int UserId FK
+        string Content
+        datetime CreatedAt
+    }
+    NOTIFICATIONS {
+        int Id PK
+        int UserId FK
+        string Message
+        string Type
+        bool IsRead
+        datetime CreatedAt
+    }
+    REMINDERS {
+        int Id PK
+        int TaskId FK
+        int UserId FK
+        datetime ReminderAt
+        bool IsSent
+    }
+
+    TEAMS ||--o{ USERS : "has members"
+    USERS ||--o{ TASKS : "assigned to"
+    USERS ||--o{ COMMENTS : "writes"
+    USERS ||--o{ NOTIFICATIONS : "receives"
+    USERS ||--o{ REMINDERS : "sets"
+    PROJECTS ||--o{ TASKS : "contains"
+    TASKS ||--o{ COMMENTS : "has"
+    TASKS ||--o{ REMINDERS : "has"
+    CLIENTS ||--o{ PROJECTS : "owns"
+    TEAMS ||--o{ PROJECTS : "works on"
+    CATEGORIES ||--o{ TASKS : "labels"
+    </div>
+  </div>
+
+  <!-- Auth Flow -->
+  <div class="section">
+    <h2>4. Authentication Flow</h2>
+    <div class="mermaid">
+sequenceDiagram
+    participant U as User
+    participant FE as Angular / Flutter
+    participant API as ASP.NET Core API
+    participant DB as MSSQL
+
+    U->>FE: Enter email & password
+    FE->>API: POST /api/auth/login
+    API->>DB: Find user by email
+    DB-->>API: Return user record
+    API->>API: Verify password hash (BCrypt)
+    API-->>FE: Return JWT token
+    FE->>FE: Store JWT in secure storage
+    FE->>API: Subsequent requests with Bearer token
+    API->>API: Validate JWT middleware
+    API-->>FE: Return protected data
+    </div>
+  </div>
+
+  <!-- Task Creation Flow -->
+  <div class="section">
+    <h2>5. Task Creation & Notification Flow</h2>
+    <div class="mermaid">
+sequenceDiagram
+    participant PM as Project Manager
+    participant FE as Angular Web
+    participant API as ASP.NET Core API
+    participant DB as MSSQL
+    participant FCM as Firebase FCM
+    participant MOB as Flutter Mobile
+
+    PM->>FE: Fill task form & submit
+    FE->>API: POST /api/tasks (Bearer JWT)
+    API->>API: Validate & authorize role
+    API->>DB: Insert task record
+    DB-->>API: Task created (Id returned)
+    API->>DB: Insert notification for assignee
+    API->>FCM: Send push notification payload
+    FCM-->>MOB: Push notification delivered
+    API-->>FE: Return 201 Created + task object
+    FE-->>PM: Show success message
+    </div>
+  </div>
+
+  <!-- Deployment -->
+  <div class="section">
+    <h2>6. Deployment Architecture</h2>
+    <div class="mermaid">
+graph TD
+    Internet -->|"443 HTTPS"| Nginx["Nginx Reverse Proxy"]
+
+    subgraph VPS["Contabo Ubuntu VPS - Docker Compose"]
+        Nginx -->|"port 80 - /app"| WebContainer["Angular\n(Nginx Container)"]
+        Nginx -->|"port 5000 - /api"| APIContainer["ASP.NET Core\nAPI Container"]
+        APIContainer -->|"port 1433"| DBContainer[("MSSQL\nContainer")]
+        APIContainer -->|"HTTPS"| Firebase["Firebase FCM\n(Push Notifications)"]
+        APIContainer -->|"SMTP"| Mail["Email Server"]
+    end
+
+    LetsEncrypt["Let's Encrypt SSL"] --> Nginx
+
+    style VPS fill:#eaf2fb,stroke:#2980b9
+    style APIContainer fill:#eafaf1,stroke:#27ae60
+    style DBContainer fill:#f5eef8,stroke:#8e44ad
+    style Firebase fill:#fef9e7,stroke:#e67e22
+    </div>
+  </div>
+
+  <!-- Folder Structure -->
+  <div class="section">
+    <h2>7. Folder Structure</h2>
+    <div class="tree">
+<span class="folder">task-manager/</span><br>
+├── <span class="folder">backend/</span> <span class="comment">  # ASP.NET Core Web API</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">Controllers/</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">Models/</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">DTOs/</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">Services/</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">Repositories/</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">Data/</span> <span class="comment">  # DbContext, Migrations</span><br>
+│&nbsp;&nbsp; ├── <span class="folder">Middleware/</span><br>
+│&nbsp;&nbsp; └── Program.cs<br>
+├── <span class="folder">web/</span> <span class="comment">  # Angular App</span><br>
+│&nbsp;&nbsp; └── <span class="folder">src/app/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">core/</span> <span class="comment">  # guards, interceptors, auth</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">shared/</span> <span class="comment">  # reusable components</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; └── <span class="folder">features/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">auth/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">tasks/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">projects/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">kanban/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">timeline/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">users/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">clients/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; └── <span class="folder">notifications/</span><br>
+├── <span class="folder">mobile/</span> <span class="comment">  # Flutter App</span><br>
+│&nbsp;&nbsp; └── <span class="folder">lib/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">core/</span> <span class="comment">  # API client, auth, storage</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">shared/</span> <span class="comment">  # widgets, themes</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; └── <span class="folder">features/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">auth/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">tasks/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">projects/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; ├── <span class="folder">kanban/</span><br>
+│&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; └── <span class="folder">notifications/</span><br>
+├── <span class="folder">docs/</span><br>
+└── <span class="folder">deploy/</span> <span class="comment">  # Docker + Nginx config</span><br>
+&nbsp;&nbsp;&nbsp; ├── docker-compose.yml<br>
+&nbsp;&nbsp;&nbsp; └── nginx.conf
+    </div>
+  </div>
+
+  <!-- API Reference -->
+  <div class="section">
+    <h2>8. API Endpoints Reference</h2>
+    <table>
+      <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td colspan="3" style="background:#f8f9fa;font-weight:600;color:#555;">Auth</td></tr>
+        <tr><td><span class="method post">POST</span></td><td class="endpoint">/api/auth/register</td><td>Register new user</td></tr>
+        <tr><td><span class="method post">POST</span></td><td class="endpoint">/api/auth/login</td><td>Login, returns JWT</td></tr>
+        <tr><td><span class="method post">POST</span></td><td class="endpoint">/api/auth/refresh</td><td>Refresh JWT token</td></tr>
+        <tr><td><span class="method post">POST</span></td><td class="endpoint">/api/auth/forgot-password</td><td>Send reset email</td></tr>
+        <tr><td colspan="3" style="background:#f8f9fa;font-weight:600;color:#555;">Tasks</td></tr>
+        <tr><td><span class="method get">GET</span></td><td class="endpoint">/api/tasks</td><td>Get tasks (with filters)</td></tr>
+        <tr><td><span class="method get">GET</span></td><td class="endpoint">/api/tasks/{id}</td><td>Get task by ID</td></tr>
+        <tr><td><span class="method post">POST</span></td><td class="endpoint">/api/tasks</td><td>Create task</td></tr>
+        <tr><td><span class="method put">PUT</span></td><td class="endpoint">/api/tasks/{id}</td><td>Update task</td></tr>
+        <tr><td><span class="method delete">DELETE</span></td><td class="endpoint">/api/tasks/{id}</td><td>Delete task</td></tr>
+        <tr><td><span class="method patch">PATCH</span></td><td class="endpoint">/api/tasks/{id}/status</td><td>Update status only</td></tr>
+        <tr><td colspan="3" style="background:#f8f9fa;font-weight:600;color:#555;">Projects</td></tr>
+        <tr><td><span class="method get">GET</span></td><td class="endpoint">/api/projects</td><td>Get all projects</td></tr>
+        <tr><td><span class="method post">POST</span></td><td class="endpoint">/api/projects</td><td>Create project</td></tr>
+        <tr><td><span class="method put">PUT</span></td><td class="endpoint">/api/projects/{id}</td><td>Update project</td></tr>
+        <tr><td><span class="method delete">DELETE</span></td><td class="endpoint">/api/projects/{id}</td><td>Delete project</td></tr>
+        <tr><td colspan="3" style="background:#f8f9fa;font-weight:600;color:#555;">Users & Teams</td></tr>
+        <tr><td><span class="method get">GET</span></td><td class="endpoint">/api/users</td><td>Get all users</td></tr>
+        <tr><td><span class="method put">PUT</span></td><td class="endpoint">/api/users/{id}</td><td>Update user</td></tr>
+        <tr><td><span class="method get">GET</span></td><td class="endpoint">/api/teams</td><td>Get all teams</td></tr>
+        <tr><td><span class="method post">POST</span></td><td class="endpoint">/api/teams</td><td>Create team</td></tr>
+        <tr><td colspan="3" style="background:#f8f9fa;font-weight:600;color:#555;">Clients</td></tr>
+        <tr><td><span class="method get">GET</span></td><td class="endpoint">/api/clients</td><td>Get all clients</td></tr>
+        <tr><td><span class="method post">POST</span></td><td class="endpoint">/api/clients</td><td>Create client</td></tr>
+        <tr><td><span class="method put">PUT</span></td><td class="endpoint">/api/clients/{id}</td><td>Update client</td></tr>
+        <tr><td colspan="3" style="background:#f8f9fa;font-weight:600;color:#555;">Notifications</td></tr>
+        <tr><td><span class="method get">GET</span></td><td class="endpoint">/api/notifications</td><td>Get user notifications</td></tr>
+        <tr><td><span class="method patch">PATCH</span></td><td class="endpoint">/api/notifications/{id}/read</td><td>Mark as read</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+</script>
+</body>
+</html>

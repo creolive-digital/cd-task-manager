@@ -1,0 +1,69 @@
+<div class="kanban-page">
+  <h2 class="page-heading">Kanban Board</h2>
+
+  @if (loading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="48"></mat-spinner>
+    </div>
+  } @else {
+    <div class="kanban-board">
+      @for (column of columns; track column.status) {
+        <div class="kanban-column">
+          <div class="column-header" [style.border-top-color]="column.color">
+            <div class="column-title">
+              <mat-icon [style.color]="column.color">{{ column.icon }}</mat-icon>
+              <span>{{ column.label }}</span>
+            </div>
+            <span class="column-badge" [style.background-color]="column.color">
+              {{ getTasksByStatus(column.status).length }}
+            </span>
+          </div>
+
+          <div class="column-cards">
+            @for (task of getTasksByStatus(column.status); track task.id) {
+              <mat-card class="task-card" (click)="navigateToTask(task)">
+                <mat-card-content>
+                  <div class="card-header">
+                    <mat-chip [class]="getPriorityClass(task.priority)" class="priority-chip">
+                      {{ task.priority }}
+                    </mat-chip>
+                    @if (task.projectName) {
+                      <span class="project-tag">{{ task.projectName }}</span>
+                    }
+                  </div>
+
+                  <h4 class="card-title">{{ task.title }}</h4>
+
+                  @if (task.description) {
+                    <p class="card-desc">{{ task.description | slice:0:80 }}{{ task.description!.length > 80 ? '...' : '' }}</p>
+                  }
+
+                  <div class="card-footer">
+                    @if (task.dueDate) {
+                      <div class="due-date" [class.overdue]="isOverdue(task.dueDate)">
+                        <mat-icon>calendar_today</mat-icon>
+                        <span>{{ task.dueDate | date:'MMM d' }}</span>
+                      </div>
+                    }
+                    @if (task.assignedToName) {
+                      <div class="assignee" [matTooltip]="task.assignedToName">
+                        {{ getInitials(task.assignedToName) }}
+                      </div>
+                    }
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            }
+
+            @if (getTasksByStatus(column.status).length === 0) {
+              <div class="empty-column">
+                <mat-icon>inbox</mat-icon>
+                <p>No tasks</p>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

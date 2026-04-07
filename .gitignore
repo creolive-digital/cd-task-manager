@@ -1,0 +1,17 @@
+# Backend
+backend/bin/
+backend/obj/
+backend/*.user
+
+# Angular
+web2/node_modules/
+web2/dist/
+web2/.angular/
+
+# Environment / secrets - DO NOT COMMIT
+backend/appsettings.json
+
+# General
+.DS_Store
+Thumbs.db
+*.log
