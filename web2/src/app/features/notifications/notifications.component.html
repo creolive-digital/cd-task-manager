@@ -2,12 +2,12 @@
   <div class="page-header">
     <div class="header-left">
       <h2 class="page-heading">Notifications</h2>
-      @if (unreadCount > 0) {
-        <span class="unread-badge">{{ unreadCount }} unread</span>
+      @if (unreadCount() > 0) {
+        <span class="unread-badge">{{ unreadCount() }} unread</span>
       }
     </div>
     <button mat-raised-button color="primary"
-            [disabled]="unreadCount === 0"
+            [disabled]="unreadCount() === 0"
             (click)="markAllAsRead()">
       <mat-icon>done_all</mat-icon>
       Mark All Read

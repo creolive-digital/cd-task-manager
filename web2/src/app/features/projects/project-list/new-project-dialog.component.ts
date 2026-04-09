@@ -8,9 +8,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { CommonModule } from '@angular/common';
-import { ClientService } from '../../../core/services/client.service';
-import { UserService } from '../../../core/services/user.service';
-import { Client, Team } from '../../../core/models';
+import { ClientFacade } from '../../../core/state/client.facade';
+import { UserFacade } from '../../../core/state/user.facade';
+import { Client, Team } from '../../../core/domain';
 
 @Component({
   selector: 'app-new-project-dialog',
@@ -57,7 +57,7 @@ import { Client, Team } from '../../../core/models';
           <mat-label>Client</mat-label>
           <mat-select formControlName="clientId">
             <mat-option [value]="null">None</mat-option>
-            @for (client of clients; track client.id) {
+            @for (client of clients(); track client.id) {
               <mat-option [value]="client.id">{{ client.name }}</mat-option>
             }
           </mat-select>
@@ -67,7 +67,7 @@ import { Client, Team } from '../../../core/models';
           <mat-label>Team</mat-label>
           <mat-select formControlName="teamId">
             <mat-option [value]="null">None</mat-option>
-            @for (team of teams; track team.id) {
+            @for (team of teams(); track team.id) {
               <mat-option [value]="team.id">{{ team.name }}</mat-option>
             }
           </mat-select>
@@ -105,11 +105,11 @@ import { Client, Team } from '../../../core/models';
 export class NewProjectDialogComponent implements OnInit {
   private fb = inject(FormBuilder);
   private dialogRef = inject(MatDialogRef<NewProjectDialogComponent>);
-  private clientService = inject(ClientService);
-  private userService = inject(UserService);
+  private clientFacade = inject(ClientFacade);
+  private userFacade = inject(UserFacade);
 
-  clients: Client[] = [];
-  teams: Team[] = [];
+  clients = this.clientFacade.clients;
+  teams = this.userFacade.teams;
 
   form = this.fb.group({
     name: ['', Validators.required],
@@ -122,8 +122,8 @@ export class NewProjectDialogComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    this.clientService.getAll().subscribe({ next: c => this.clients = c, error: () => {} });
-    this.userService.getTeams().subscribe({ next: t => this.teams = t, error: () => {} });
+    this.clientFacade.loadAll();
+    this.userFacade.loadTeams();
   }
 
   save(): void {

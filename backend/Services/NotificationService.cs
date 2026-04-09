@@ -1,10 +1,10 @@
-using Microsoft.EntityFrameworkCore;
-using TaskManager.API.Data;
 using TaskManager.API.Models;
+using TaskManager.API.Repositories.Interfaces;
+using TaskManager.API.Services.Interfaces;
 
 namespace TaskManager.API.Services;
 
-public class NotificationService(AppDbContext db, ILogger<NotificationService> logger)
+public class NotificationService(INotificationRepository repository, ILogger<NotificationService> logger) : INotificationService
 {
     public async Task SendAsync(int userId, string message, string type = "Info")
     {
@@ -15,12 +15,31 @@ public class NotificationService(AppDbContext db, ILogger<NotificationService> l
             Type = type
         };
 
-        db.Notifications.Add(notification);
-        await db.SaveChangesAsync();
+        await repository.CreateAsync(notification);
 
-        var user = await db.Users.FindAsync(userId);
-        if (user?.FcmToken is not null)
-            await SendPushAsync(user.FcmToken, message, type);
+        var fcmToken = await repository.GetFcmTokenAsync(userId);
+        if (fcmToken is not null)
+            await SendPushAsync(fcmToken, message, type);
+    }
+
+    public Task<IEnumerable<Notification>> GetByUserIdAsync(int userId) =>
+        repository.GetByUserIdAsync(userId);
+
+    public async Task<Notification?> MarkAsReadAsync(int id, int userId)
+    {
+        var notification = await repository.GetByIdForUserAsync(id, userId);
+        if (notification is null) return null;
+
+        notification.IsRead = true;
+        await repository.SaveChangesAsync();
+        return notification;
+    }
+
+    public async Task MarkAllAsReadAsync(int userId)
+    {
+        var notifications = (await repository.GetUnreadByUserIdAsync(userId)).ToList();
+        notifications.ForEach(n => n.IsRead = true);
+        await repository.SaveChangesAsync();
     }
 
     private async Task SendPushAsync(string fcmToken, string message, string type)

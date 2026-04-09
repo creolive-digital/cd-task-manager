@@ -1,65 +1,46 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using TaskManager.API.Data;
-using TaskManager.API.Models;
+using TaskManager.API.DTOs.Client;
+using TaskManager.API.Services.Interfaces;
 
 namespace TaskManager.API.Controllers;
 
 [ApiController]
 [Route("api/clients")]
 [Authorize]
-public class ClientsController(AppDbContext db) : ControllerBase
+public class ClientsController(IClientService clientService) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> GetAll()
-    {
-        var clients = await db.Clients.Include(c => c.Projects).ToListAsync();
-        return Ok(clients);
-    }
+    public async Task<IActionResult> GetAll() => Ok(await clientService.GetAllAsync());
 
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var client = await db.Clients.Include(c => c.Projects).FirstOrDefaultAsync(c => c.Id == id);
-        if (client is null) return NotFound();
-        return Ok(client);
+        var client = await clientService.GetByIdAsync(id);
+        return client is null ? NotFound() : Ok(client);
     }
 
     [HttpPost]
     [Authorize(Roles = "Admin,ProjectManager")]
-    public async Task<IActionResult> Create([FromBody] Client client)
+    public async Task<IActionResult> Create([FromBody] CreateClientDto dto)
     {
-        db.Clients.Add(client);
-        await db.SaveChangesAsync();
+        var client = await clientService.CreateAsync(dto);
         return CreatedAtAction(nameof(GetById), new { id = client.Id }, client);
     }
 
     [HttpPut("{id}")]
     [Authorize(Roles = "Admin,ProjectManager")]
-    public async Task<IActionResult> Update(int id, [FromBody] Client updated)
+    public async Task<IActionResult> Update(int id, [FromBody] CreateClientDto dto)
     {
-        var client = await db.Clients.FindAsync(id);
-        if (client is null) return NotFound();
-
-        client.Name = updated.Name;
-        client.Email = updated.Email;
-        client.Phone = updated.Phone;
-        client.Address = updated.Address;
-
-        await db.SaveChangesAsync();
-        return Ok(client);
+        var client = await clientService.UpdateAsync(id, dto);
+        return client is null ? NotFound() : Ok(client);
     }
 
     [HttpDelete("{id}")]
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int id)
     {
-        var client = await db.Clients.FindAsync(id);
-        if (client is null) return NotFound();
-
-        db.Clients.Remove(client);
-        await db.SaveChangesAsync();
-        return NoContent();
+        var deleted = await clientService.DeleteAsync(id);
+        return deleted ? NoContent() : NotFound();
     }
 }

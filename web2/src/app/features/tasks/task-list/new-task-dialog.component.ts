@@ -8,9 +8,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { CommonModule } from '@angular/common';
-import { ProjectService } from '../../../core/services/project.service';
-import { UserService } from '../../../core/services/user.service';
-import { Project, User } from '../../../core/models';
+import { ProjectFacade } from '../../../core/state/project.facade';
+import { UserFacade } from '../../../core/state/user.facade';
+import { Project, User } from '../../../core/domain';
 
 @Component({
   selector: 'app-new-task-dialog',
@@ -57,7 +57,7 @@ import { Project, User } from '../../../core/models';
           <mat-label>Project</mat-label>
           <mat-select formControlName="projectId">
             <mat-option [value]="null">None</mat-option>
-            @for (project of projects; track project.id) {
+            @for (project of projects(); track project.id) {
               <mat-option [value]="project.id">{{ project.name }}</mat-option>
             }
           </mat-select>
@@ -67,7 +67,7 @@ import { Project, User } from '../../../core/models';
           <mat-label>Assign To</mat-label>
           <mat-select formControlName="assignedToId">
             <mat-option [value]="null">Unassigned</mat-option>
-            @for (user of users; track user.id) {
+            @for (user of users(); track user.id) {
               <mat-option [value]="user.id">{{ user.name }}</mat-option>
             }
           </mat-select>
@@ -94,11 +94,11 @@ import { Project, User } from '../../../core/models';
 export class NewTaskDialogComponent implements OnInit {
   private fb = inject(FormBuilder);
   private dialogRef = inject(MatDialogRef<NewTaskDialogComponent>);
-  private projectService = inject(ProjectService);
-  private userService = inject(UserService);
+  private projectFacade = inject(ProjectFacade);
+  private userFacade = inject(UserFacade);
 
-  projects: Project[] = [];
-  users: User[] = [];
+  projects = this.projectFacade.projects;
+  users = this.userFacade.users;
 
   form = this.fb.group({
     title: ['', Validators.required],
@@ -110,8 +110,8 @@ export class NewTaskDialogComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    this.projectService.getAll().subscribe({ next: p => this.projects = p, error: () => {} });
-    this.userService.getAll().subscribe({ next: u => this.users = u, error: () => {} });
+    this.projectFacade.loadAll();
+    this.userFacade.loadAll();
   }
 
   save(): void {

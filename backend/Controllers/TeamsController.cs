@@ -1,42 +1,31 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using TaskManager.API.Data;
-using TaskManager.API.Models;
+using TaskManager.API.DTOs.Team;
+using TaskManager.API.Services.Interfaces;
 
 namespace TaskManager.API.Controllers;
 
 [ApiController]
 [Route("api/teams")]
 [Authorize]
-public class TeamsController(AppDbContext db) : ControllerBase
+public class TeamsController(ITeamService teamService) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> GetAll()
-    {
-        var teams = await db.Teams.Include(t => t.Members).ToListAsync();
-        return Ok(teams);
-    }
+    public async Task<IActionResult> GetAll() => Ok(await teamService.GetAllAsync());
 
     [HttpPost]
     [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> Create([FromBody] Team team)
+    public async Task<IActionResult> Create([FromBody] CreateTeamDto dto)
     {
-        db.Teams.Add(team);
-        await db.SaveChangesAsync();
+        var team = await teamService.CreateAsync(dto);
         return CreatedAtAction(nameof(GetAll), new { id = team.Id }, team);
     }
 
     [HttpPut("{id}")]
     [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> Update(int id, [FromBody] Team updated)
+    public async Task<IActionResult> Update(int id, [FromBody] CreateTeamDto dto)
     {
-        var team = await db.Teams.FindAsync(id);
-        if (team is null) return NotFound();
-
-        team.Name = updated.Name;
-        team.Description = updated.Description;
-        await db.SaveChangesAsync();
-        return Ok(team);
+        var team = await teamService.UpdateAsync(id, dto);
+        return team is null ? NotFound() : Ok(team);
     }
 }

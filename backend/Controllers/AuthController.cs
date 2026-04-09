@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using TaskManager.API.DTOs.Auth;
-using TaskManager.API.Services;
+using TaskManager.API.Services.Interfaces;
 
 namespace TaskManager.API.Controllers;
 
 [ApiController]
 [Route("api/auth")]
-public class AuthController(AuthService authService) : ControllerBase
+public class AuthController(IAuthService authService) : ControllerBase
 {
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterDto dto)

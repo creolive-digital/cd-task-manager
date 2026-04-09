@@ -1,6 +1,6 @@
-# Backend
-backend/bin/
-backend/obj/
+# Backend (.NET)
+**/bin/
+**/obj/
 backend/*.user
 
 # Angular
@@ -8,8 +8,15 @@ web2/node_modules/
 web2/dist/
 web2/.angular/
 
+# Mobile (Expo / React Native)
+mobile/node_modules/
+mobile/.expo/
+mobile/android/
+mobile/ios/
+
 # Environment / secrets - DO NOT COMMIT
 backend/appsettings.json
+**/appsettings.json
 
 # General
 .DS_Store

@@ -6,7 +6,10 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using TaskManager.API.Data;
 using TaskManager.API.Helpers;
+using TaskManager.API.Repositories;
+using TaskManager.API.Repositories.Interfaces;
 using TaskManager.API.Services;
+using TaskManager.API.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -43,10 +46,23 @@ if (File.Exists(credentialPath))
     });
 }
 
-// Services
+// Repositories (Data Access Layer)
+builder.Services.AddScoped<IClientRepository, ClientRepository>();
+builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+builder.Services.AddScoped<ITeamRepository, TeamRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
+
+// Services (Business Logic Layer)
 builder.Services.AddScoped<JwtHelper>();
-builder.Services.AddScoped<AuthService>();
-builder.Services.AddScoped<NotificationService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IClientService, ClientService>();
+builder.Services.AddScoped<IProjectService, ProjectService>();
+builder.Services.AddScoped<ITaskService, TaskService>();
+builder.Services.AddScoped<ITeamService, TeamService>();
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<INotificationService, NotificationService>();
 
 // CORS — allow Angular and Flutter web origins
 builder.Services.AddCors(options =>

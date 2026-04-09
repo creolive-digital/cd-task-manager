@@ -9,7 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { CommonModule } from '@angular/common';
-import { AuthService } from '../../../core/services/auth.service';
+import { AuthFacade } from '../../../core/state/auth.facade';
 
 @Component({
   selector: 'app-register',
@@ -31,7 +31,7 @@ import { AuthService } from '../../../core/services/auth.service';
 })
 export class RegisterComponent {
   private fb = inject(FormBuilder);
-  private authService = inject(AuthService);
+  private authService = inject(AuthFacade);
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
 

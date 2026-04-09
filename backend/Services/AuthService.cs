@@ -1,12 +1,13 @@
-using Microsoft.EntityFrameworkCore;
 using TaskManager.API.Data;
 using TaskManager.API.DTOs.Auth;
 using TaskManager.API.Helpers;
 using TaskManager.API.Models;
+using TaskManager.API.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace TaskManager.API.Services;
 
-public class AuthService(AppDbContext db, JwtHelper jwt)
+public class AuthService(AppDbContext db, JwtHelper jwt) : IAuthService
 {
     public async Task<AuthResponseDto?> RegisterAsync(RegisterDto dto)
     {
